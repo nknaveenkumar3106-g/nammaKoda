@@ -5,11 +5,8 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-<<<<<<< HEAD
     "dev": "nodemon src/index.js",
-=======
     "dev": "node src/index.js",
->>>>>>> 60160524 (doneee)
     "start": "node src/index.js"
   },
   "dependencies": {
