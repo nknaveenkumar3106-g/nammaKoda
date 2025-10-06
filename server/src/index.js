@@ -3,13 +3,19 @@ import cors from 'cors';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+<<<<<<< HEAD
 import jwt from 'jsonwebtoken';
+=======
+>>>>>>> 60160524 (doneee)
 
 import authRouter from './routes/auth.js';
 import walletRouter from './routes/wallet.js';
 import adminRouter from './routes/admin.js';
 import { requireAuth } from './middleware/auth.js';
+<<<<<<< HEAD
 import { requireAdmin } from './routes/admin.js';
+=======
+>>>>>>> 60160524 (doneee)
 
 dotenv.config();
 
@@ -35,6 +41,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+<<<<<<< HEAD
 // Test admin endpoint
 app.get('/api/admin/test', (req, res) => {
   try {
@@ -55,6 +62,8 @@ app.get('/api/admin/test', (req, res) => {
   }
 });
 
+=======
+>>>>>>> 60160524 (doneee)
 app.use('/api/auth', authRouter);
 app.use('/api/wallet', walletRouter);
 app.use('/api/admin', adminRouter);
@@ -99,6 +108,7 @@ app.get('/api/stream/user', requireAuth, (req, res) => {
   });
 });
 
+<<<<<<< HEAD
 // Real-time admin dashboard data stream
 app.get('/api/stream/admin', (req, res) => {
   // Handle admin authentication via query parameter (for EventSource compatibility)
@@ -193,6 +203,8 @@ app.get('/api/stream/admin', (req, res) => {
   });
 });
 
+=======
+>>>>>>> 60160524 (doneee)
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

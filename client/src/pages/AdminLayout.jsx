@@ -1,6 +1,9 @@
 import { NavLink, Outlet, Navigate } from 'react-router-dom'
 import { useMemo } from 'react'
+<<<<<<< HEAD
 import { RealtimeProvider } from '../context/RealtimeContext.jsx'
+=======
+>>>>>>> 60160524 (doneee)
 
 function useAdmin(){
   const token = localStorage.getItem('adminToken')
@@ -8,19 +11,29 @@ function useAdmin(){
   return useMemo(()=> ({ token, admin }), [token, admin])
 }
 
+<<<<<<< HEAD
 function AdminContent(){
   const { token, admin } = useAdmin()
   
   if(!token){ return <Navigate to="/admin" replace /> }
   
+=======
+export default function AdminLayout(){
+  const { token, admin } = useAdmin()
+  if(!token){ return <Navigate to="/admin" replace /> }
+>>>>>>> 60160524 (doneee)
   return (
     <div className="min-h-screen grid grid-rows-[auto,1fr]">
       <div className="navbar bg-base-100 border-b">
         <div className="navbar-start px-3 font-bold">Admin Panel</div>
         <div className="navbar-center"></div>
+<<<<<<< HEAD
         <div className="navbar-end px-3 text-sm">
           {admin?.name} ({admin?.userId})
         </div>
+=======
+        <div className="navbar-end px-3 text-sm">{admin?.name} ({admin?.userId})</div>
+>>>>>>> 60160524 (doneee)
       </div>
       <div className="grid grid-cols-[220px,1fr]">
         <aside className="border-r p-3 space-y-1 text-sm">
@@ -41,6 +54,7 @@ function AdminContent(){
   )
 }
 
+<<<<<<< HEAD
 export default function AdminLayout(){
   return (
     <RealtimeProvider>
@@ -49,6 +63,8 @@ export default function AdminLayout(){
   )
 }
 
+=======
+>>>>>>> 60160524 (doneee)
 
 
 

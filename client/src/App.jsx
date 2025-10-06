@@ -1,5 +1,8 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+<<<<<<< HEAD
 import IntroPage from './pages/IntroPage.jsx'
+=======
+>>>>>>> 60160524 (doneee)
 import Login from './pages/Login.jsx'
 import AdminLogin from './pages/AdminLogin.jsx'
 import AdminLayout from './pages/AdminLayout.jsx'
@@ -20,10 +23,17 @@ function RequireAuth({ children }) {
 export default function App() {
   return (
     <Routes>
+<<<<<<< HEAD
       <Route path="/" element={<IntroPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/admin" element={<AdminLogin />} />
       <Route path="/admin" element={<AdminLayout />}>
+=======
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/admin" element={<AdminLogin />} />
+      <Route path="/admin/*" element={<AdminLayout />}>
+>>>>>>> 60160524 (doneee)
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="users" element={<Users />} />
         <Route path="stations" element={<Stations />} />
@@ -41,7 +51,11 @@ export default function App() {
         <Route path="history" element={<HistoryTab />} />
         <Route path="profile" element={<ProfileTab />} />
       </Route>
+<<<<<<< HEAD
       <Route path="*" element={<Navigate to="/" replace />} />
+=======
+      <Route path="*" element={<Navigate to="/login" replace />} />
+>>>>>>> 60160524 (doneee)
     </Routes>
   )
 }

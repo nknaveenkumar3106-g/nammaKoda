@@ -4,6 +4,7 @@ import DoughnutChart from '../components/DoughnutChart.jsx'
 import LineChart from '../components/LineChart.jsx'
 import BarChart from '../components/BarChart.jsx'
 import StationsPage from '../components/StationsPage.jsx'
+<<<<<<< HEAD
 import RealtimeLoginGraph from '../components/RealtimeLoginGraph.jsx'
 import RealtimeUmbrellaHistory from '../components/RealtimeUmbrellaHistory.jsx'
 import RealtimeActivityFeed from '../components/RealtimeActivityFeed.jsx'
@@ -19,20 +20,30 @@ export function Dashboard(){
     console.log('Dashboard - transactions:', transactions);
   }, [isConnected, userStats, transactions])
   
+=======
+
+export function Dashboard(){
+>>>>>>> 60160524 (doneee)
   const [realTimeData, setRealTimeData] = useState({
     totalUmbrellas: 250,
     availableUmbrellas: 180,
     borrowedUmbrellas: 45,
     maintenanceUmbrellas: 15,
     dryingUmbrellas: 10,
+<<<<<<< HEAD
     activeUsers: 0,
     totalTransactions: 0,
+=======
+    activeUsers: 1247,
+    totalTransactions: 3456,
+>>>>>>> 60160524 (doneee)
     monthlyRevenue: 45678,
     adRevenue: 12340,
     onlineStations: 28,
     offlineStations: 2
   })
 
+<<<<<<< HEAD
   // Update real-time data from context
   useEffect(() => {
     setRealTimeData(prev => ({
@@ -43,12 +54,20 @@ export function Dashboard(){
   }, [userStats, transactions])
 
   // Simulate umbrella status updates
+=======
+  // Simulate real-time updates
+>>>>>>> 60160524 (doneee)
   useEffect(() => {
     const interval = setInterval(() => {
       setRealTimeData(prev => ({
         ...prev,
         borrowedUmbrellas: prev.borrowedUmbrellas + Math.floor(Math.random() * 3) - 1,
+<<<<<<< HEAD
         availableUmbrellas: prev.availableUmbrellas + Math.floor(Math.random() * 3) - 1
+=======
+        availableUmbrellas: prev.availableUmbrellas + Math.floor(Math.random() * 3) - 1,
+        activeUsers: prev.activeUsers + Math.floor(Math.random() * 5) - 2
+>>>>>>> 60160524 (doneee)
       }))
     }, 5000)
     return () => clearInterval(interval)
@@ -68,24 +87,74 @@ export function Dashboard(){
     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
     datasets: [
       {
+<<<<<<< HEAD
         label: 'Rental Revenue',
         data: [12000, 19000, 15000, 25000, 22000, 30000, 28000],
+=======
+        label: 'Station Ad Revenue',
+        data: [8000, 12000, 10000, 15000, 14000, 18000, 16000],
+>>>>>>> 60160524 (doneee)
         borderColor: '#10b981',
         backgroundColor: 'rgba(16, 185, 129, 0.1)',
         fill: true,
         tension: 0.4
       },
       {
+<<<<<<< HEAD
         label: 'Ad Revenue',
         data: [5000, 8000, 7000, 12000, 10000, 15000, 13000],
+=======
+        label: 'Umbrella Ad Revenue',
+        data: [5000, 7000, 6000, 9000, 8000, 11000, 10000],
+>>>>>>> 60160524 (doneee)
         borderColor: '#3b82f6',
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         fill: true,
         tension: 0.4
+<<<<<<< HEAD
+=======
+      },
+      {
+        label: 'Web App Ad Revenue',
+        data: [3000, 4500, 4000, 6000, 5500, 7000, 6500],
+        borderColor: '#8b5cf6',
+        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+        fill: true,
+        tension: 0.4
+      },
+      {
+        label: 'Caution Deposits',
+        data: [15000, 18000, 16000, 22000, 20000, 25000, 23000],
+        borderColor: '#f59e0b',
+        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+        fill: true,
+        tension: 0.4
+      },
+      {
+        label: 'Penalties',
+        data: [2000, 2500, 2200, 3000, 2800, 3500, 3200],
+        borderColor: '#ef4444',
+        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+        fill: true,
+        tension: 0.4
+>>>>>>> 60160524 (doneee)
       }
     ]
   }
 
+<<<<<<< HEAD
+=======
+  // New comprehensive revenue breakdown chart
+  const revenueBreakdownData = {
+    labels: ['Station Ads', 'Umbrella Ads', 'Web App Ads', 'Caution Deposits', 'Penalties'],
+    datasets: [{
+      data: [16000, 10000, 6500, 23000, 3200],
+      backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'],
+      borderWidth: 0
+    }]
+  }
+
+>>>>>>> 60160524 (doneee)
   const userActivityData = {
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     datasets: [{
@@ -125,8 +194,19 @@ export function Dashboard(){
           <h1 className="text-3xl font-bold text-base-content">Dashboard</h1>
           <p className="text-base-content/70 mt-1">Real-time insights and analytics</p>
         </div>
+<<<<<<< HEAD
         <div className="text-sm text-base-content/70">
           Last updated: {new Date().toLocaleTimeString()}
+=======
+        <div className="flex items-center gap-2">
+          <div className="badge badge-success gap-1">
+            <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+            Live
+          </div>
+          <div className="text-sm text-base-content/70">
+            Last updated: {new Date().toLocaleTimeString()}
+          </div>
+>>>>>>> 60160524 (doneee)
         </div>
       </div>
 
@@ -160,6 +240,7 @@ export function Dashboard(){
           trend={[30, 35, 32, 40, 38, 45, 46]}
         />
         <StatCard
+<<<<<<< HEAD
           title="Online Stations"
           value={`${realTimeData.onlineStations}/${realTimeData.onlineStations + realTimeData.offlineStations}`}
           change="99.3%"
@@ -167,6 +248,15 @@ export function Dashboard(){
           icon="📍"
           color="info"
           trend={[28, 30, 29, 30, 28, 30, 28]}
+=======
+          title="Ad Revenue"
+          value={`₹${realTimeData.adRevenue.toLocaleString()}`}
+          change="+15.2%"
+          changeType="positive"
+          icon="📺"
+          color="info"
+          trend={[8, 10, 9, 12, 11, 14, 12]}
+>>>>>>> 60160524 (doneee)
         />
       </div>
 
@@ -177,18 +267,88 @@ export function Dashboard(){
           title="Umbrella Status Distribution"
           centerText={{
             value: realTimeData.totalUmbrellas,
+<<<<<<< HEAD
             label: "Total"
+=======
+            label: "Total Umbrellas"
+>>>>>>> 60160524 (doneee)
           }}
         />
         <div className="lg:col-span-2">
           <LineChart
             data={revenueData}
+<<<<<<< HEAD
             title="Revenue Trends (Last 7 Months)"
+=======
+            title="Revenue Streams Trends (Last 7 Months)"
+>>>>>>> 60160524 (doneee)
             height={300}
           />
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+      {/* Revenue Breakdown Chart */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <DoughnutChart
+          data={revenueBreakdownData}
+          title="Revenue Breakdown (This Month)"
+          centerText={{
+            value: "₹58,700",
+            label: "Total Revenue"
+          }}
+        />
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <h3 className="card-title text-lg mb-4">Revenue Model Explanation</h3>
+            <div className="space-y-3 text-sm">
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Station Ads (₹16,000)</div>
+                  <div className="text-xs opacity-70">Digital displays at umbrella stations</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Umbrella Ads (₹10,000)</div>
+                  <div className="text-xs opacity-70">Branded umbrellas and QR code ads</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Web App Ads (₹6,500)</div>
+                  <div className="text-xs opacity-70">In-app advertisements and banners</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-yellow-500 rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Caution Deposits (₹23,000)</div>
+                  <div className="text-xs opacity-70">Refundable security deposits from users</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Penalties (₹3,200)</div>
+                  <div className="text-xs opacity-70">Late return and damage penalties</div>
+                </div>
+              </div>
+            </div>
+            <div className="divider"></div>
+            <div className="text-xs opacity-70">
+              <strong>Note:</strong> This is a free-to-use model. Users don't pay rental fees. 
+              Revenue comes from advertisements and refundable caution deposits.
+            </div>
+          </div>
+        </div>
+      </div>
+
+>>>>>>> 60160524 (doneee)
       {/* Charts Row 2 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <BarChart
@@ -204,11 +364,82 @@ export function Dashboard(){
         />
       </div>
 
+<<<<<<< HEAD
       {/* Real-time Components */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <RealtimeLoginGraph />
         <RealtimeUmbrellaHistory />
         <RealtimeActivityFeed />
+=======
+      {/* Financial Metrics Row */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <h3 className="card-title text-lg mb-4">Caution Deposits</h3>
+            <div className="stat">
+              <div className="stat-title">Total Deposits</div>
+              <div className="stat-value text-warning">₹23,000</div>
+              <div className="stat-desc">Refundable security deposits</div>
+            </div>
+            <div className="mt-4">
+              <div className="flex justify-between text-sm">
+                <span>Active Deposits:</span>
+                <span className="font-semibold">₹18,500</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Refunded This Month:</span>
+                <span className="font-semibold">₹4,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <h3 className="card-title text-lg mb-4">Penalty Revenue</h3>
+            <div className="stat">
+              <div className="stat-title">This Month</div>
+              <div className="stat-value text-error">₹3,200</div>
+              <div className="stat-desc">Late returns & damages</div>
+            </div>
+            <div className="mt-4">
+              <div className="flex justify-between text-sm">
+                <span>Late Returns:</span>
+                <span className="font-semibold">₹2,100</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Damage Penalties:</span>
+                <span className="font-semibold">₹1,100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <h3 className="card-title text-lg mb-4">Ad Performance</h3>
+            <div className="stat">
+              <div className="stat-title">Total Ad Revenue</div>
+              <div className="stat-value text-success">₹32,500</div>
+              <div className="stat-desc">All ad sources combined</div>
+            </div>
+            <div className="mt-4">
+              <div className="flex justify-between text-sm">
+                <span>Station Ads:</span>
+                <span className="font-semibold">₹16,000</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Umbrella Ads:</span>
+                <span className="font-semibold">₹10,000</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Web App Ads:</span>
+                <span className="font-semibold">₹6,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+>>>>>>> 60160524 (doneee)
       </div>
 
       {/* Live Status and Insights */}
@@ -238,8 +469,13 @@ export function Dashboard(){
                 <div className="alert alert-success">
                   <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   <div>
+<<<<<<< HEAD
                     <div className="font-bold">Revenue Growth</div>
                     <div className="text-sm">Monthly revenue up 8.7% compared to last month. Great performance!</div>
+=======
+                    <div className="font-bold">Ad Revenue Growth</div>
+                    <div className="text-sm">Ad revenue up 15.2% this month. Free-to-use model working well!</div>
+>>>>>>> 60160524 (doneee)
                   </div>
                 </div>
                 
@@ -250,6 +486,17 @@ export function Dashboard(){
                     <div className="text-sm">15 umbrellas need maintenance. Schedule service to maintain availability.</div>
                   </div>
                 </div>
+<<<<<<< HEAD
+=======
+                
+                <div className="alert alert-info">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  <div>
+                    <div className="font-bold">Free-to-Use Model</div>
+                    <div className="text-sm">Users enjoy free umbrella access. Revenue from ads and caution deposits only.</div>
+                  </div>
+                </div>
+>>>>>>> 60160524 (doneee)
               </div>
             </div>
           </div>
@@ -295,6 +542,7 @@ export function Dashboard(){
 }
 
 export function Users(){
+<<<<<<< HEAD
   const { users: realtimeUsers, userStats, isConnected } = useRealtime()
   const [users, setUsers] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -305,11 +553,21 @@ export function Users(){
     console.log('Users - userStats:', userStats);
     console.log('Users - realtimeUsers:', realtimeUsers);
   }, [isConnected, userStats, realtimeUsers])
+=======
+  const [users, setUsers] = useState([
+    { id: 1, name: 'Rajesh Kumar', email: 'rajesh@gmail.com', role: 'existing_user', wallet: 150, status: 'active', borrows: 12, penalties: 0, joinDate: '2024-01-15' },
+    { id: 2, name: 'Priya Sharma', email: 'priya@gmail.com', role: 'existing_user', wallet: 75, status: 'active', borrows: 8, penalties: 1, joinDate: '2024-02-20' },
+    { id: 3, name: 'Amit Singh', email: 'amit@gmail.com', role: 'new_user', wallet: 200, status: 'active', borrows: 3, penalties: 0, joinDate: '2024-09-10' },
+    { id: 4, name: 'Sneha Patel', email: 'sneha@gmail.com', role: 'existing_user', wallet: 25, status: 'blocked', borrows: 15, penalties: 3, joinDate: '2024-01-05' },
+    { id: 5, name: 'Vikram Reddy', email: 'vikram@gmail.com', role: 'explorer', wallet: 0, status: 'active', borrows: 1, penalties: 0, joinDate: '2024-09-25' }
+  ])
+>>>>>>> 60160524 (doneee)
   const [searchTerm, setSearchTerm] = useState('')
   const [filterRole, setFilterRole] = useState('all')
   const [filterStatus, setFilterStatus] = useState('all')
   const [selectedUser, setSelectedUser] = useState(null)
 
+<<<<<<< HEAD
   // Update users from real-time data
   useEffect(() => {
     console.log('🔄 Users component - realtimeUsers updated:', realtimeUsers);
@@ -334,6 +592,8 @@ export function Users(){
     }
   }, [realtimeUsers])
 
+=======
+>>>>>>> 60160524 (doneee)
   const filteredUsers = users.filter(user => {
     const matchesSearch = user.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
                          user.email.toLowerCase().includes(searchTerm.toLowerCase())
@@ -369,6 +629,7 @@ export function Users(){
         <div className="stats shadow">
           <div className="stat">
             <div className="stat-title">Total Users</div>
+<<<<<<< HEAD
             <div className="stat-value text-primary">{userStats.total || users.length}</div>
           </div>
           <div className="stat">
@@ -382,6 +643,17 @@ export function Users(){
           <div className="stat">
             <div className="stat-title">Explorers</div>
             <div className="stat-value text-warning">{userStats.explorers || 0}</div>
+=======
+            <div className="stat-value text-primary">{users.length}</div>
+          </div>
+          <div className="stat">
+            <div className="stat-title">Active</div>
+            <div className="stat-value text-success">{users.filter(u => u.status === 'active').length}</div>
+          </div>
+          <div className="stat">
+            <div className="stat-title">Blocked</div>
+            <div className="stat-value text-error">{users.filter(u => u.status === 'blocked').length}</div>
+>>>>>>> 60160524 (doneee)
           </div>
         </div>
       </div>
@@ -421,7 +693,10 @@ export function Users(){
         </div>
       </div>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 60160524 (doneee)
       {/* Users Table */}
       <div className="card bg-base-100 shadow">
         <div className="card-body p-0">
@@ -438,6 +713,7 @@ export function Users(){
                 </tr>
               </thead>
               <tbody>
+<<<<<<< HEAD
                 {isLoading ? (
                   <tr>
                     <td colSpan="6" className="text-center py-8">
@@ -522,6 +798,73 @@ export function Users(){
                     </tr>
                   ))
                 )}
+=======
+                {filteredUsers.map(user => (
+                  <tr key={user.id}>
+                    <td>
+                      <div className="flex items-center gap-3">
+                        <div className="avatar placeholder">
+                          <div className="bg-neutral text-neutral-content rounded-full w-12">
+                            <span className="text-xl">{user.name.charAt(0)}</span>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="font-bold">{user.name}</div>
+                          <div className="text-sm opacity-50">{user.email}</div>
+                          <div className="text-xs opacity-50">Joined: {user.joinDate}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div className={`badge ${
+                        user.role === 'new_user' ? 'badge-info' :
+                        user.role === 'existing_user' ? 'badge-success' :
+                        'badge-warning'
+                      }`}>
+                        {user.role.replace('_', ' ')}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="font-bold text-success">₹{user.wallet}</div>
+                    </td>
+                    <td>
+                      <div className="text-sm">
+                        <div>Borrows: {user.borrows}</div>
+                        <div className={user.penalties > 0 ? 'text-error' : 'text-success'}>
+                          Penalties: {user.penalties}
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div className={`badge ${user.status === 'active' ? 'badge-success' : 'badge-error'}`}>
+                        {user.status}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex gap-2">
+                        <button 
+                          className="btn btn-sm btn-info"
+                          onClick={() => setSelectedUser(user)}
+                        >
+                          View
+                        </button>
+                        <button 
+                          className={`btn btn-sm ${user.status === 'active' ? 'btn-error' : 'btn-success'}`}
+                          onClick={() => toggleUserStatus(user.id)}
+                        >
+                          {user.status === 'active' ? 'Block' : 'Unblock'}
+                        </button>
+                        <button 
+                          className="btn btn-sm btn-warning"
+                          onClick={() => addWalletBalance(user.id, 50)}
+                        >
+                          Add ₹50
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+>>>>>>> 60160524 (doneee)
               </tbody>
             </table>
           </div>
@@ -861,12 +1204,23 @@ export function Inventory(){
 }
 
 export function Transactions(){
+<<<<<<< HEAD
   const { transactions: realtimeTransactions, isConnected } = useRealtime()
   const [transactions, setTransactions] = useState([])
+=======
+  const [transactions, setTransactions] = useState([
+    { id: 'TXN001', user: 'Rajesh Kumar', type: 'deposit', amount: 100, status: 'completed', date: '2024-10-02 09:30', method: 'UPI', reference: 'UPI123456' },
+    { id: 'TXN002', user: 'Priya Sharma', type: 'borrow', amount: -10, status: 'completed', date: '2024-10-02 08:45', method: 'wallet', reference: 'UMB002' },
+    { id: 'TXN003', user: 'Amit Singh', type: 'penalty', amount: -25, status: 'completed', date: '2024-10-01 18:20', method: 'wallet', reference: 'Late return' },
+    { id: 'TXN004', user: 'Sneha Patel', type: 'refund', amount: 50, status: 'pending', date: '2024-10-01 16:15', method: 'bank', reference: 'Dispute #123' },
+    { id: 'TXN005', user: 'Vikram Reddy', type: 'deposit', amount: 200, status: 'completed', date: '2024-10-01 14:30', method: 'Card', reference: 'CARD789' }
+  ])
+>>>>>>> 60160524 (doneee)
   const [filterType, setFilterType] = useState('all')
   const [filterStatus, setFilterStatus] = useState('all')
   const [selectedTransaction, setSelectedTransaction] = useState(null)
 
+<<<<<<< HEAD
   // Update transactions from real-time data
   useEffect(() => {
     if (realtimeTransactions && realtimeTransactions.length > 0) {
@@ -884,6 +1238,8 @@ export function Transactions(){
     }
   }, [realtimeTransactions])
 
+=======
+>>>>>>> 60160524 (doneee)
   const filteredTransactions = transactions.filter(txn => {
     const matchesType = filterType === 'all' || txn.type === filterType
     const matchesStatus = filterStatus === 'all' || txn.status === filterStatus

@@ -152,6 +152,7 @@ html, body { overflow-x: hidden; }
 }
 @keyframes shineSweep { 0% { transform: translateX(-100%);} 60% { transform: translateX(100%);} 100% { transform: translateX(100%);} }
 
+<<<<<<< HEAD
 /* Landing animations */
 .animate-fade-in{animation:fade-in .8s ease both}
 .animate-rise{animation:rise .7s ease both}
@@ -166,6 +167,8 @@ html, body { overflow-x: hidden; }
 @keyframes fallBg{0%{transform:translateY(-10%)}100%{transform:translateY(110%)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
+=======
+>>>>>>> 60160524 (doneee)
 /* Hero background umbrella icon */
 .umbrella-bg {
   position: absolute;
